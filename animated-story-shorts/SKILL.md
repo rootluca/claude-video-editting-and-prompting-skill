@@ -53,3 +53,30 @@ Exact prompts that worked are in `references/prompts.md`.
 - Always look at a few full-resolution frames before judging style.
 - AI tell for "real" people in videos: garbled lettering on posters/signs in the background.
 
+## 5. Pipeline that worked
+1. **Story** in 9 beats that read with no text. Give every twist a *visual link* (e.g. the wolf shadow is
+   attached to the puppy's paws; the lamp, puppy and wall in one shot). End with a callback image.
+2. **Manga page (optional, for manga-to-anime splits):** ONE 4K portrait image = 3 strips x 3 slanted panels =
+   9 panels for 25 credits. Cut strips with code by finding the dark gutter rows (row mean < 40).
+   - Style reference image with: "Image 1 is a STYLE reference only ... copy nothing else from image 1".
+   - Ask for "clean AND detailed". "Fewer lines, no texture" alone overcorrects into a flat webcomic.
+   - To fix rendering without changing composition: **edit**, giving the current page as image 1
+     ("keep every panel's composition exactly") and the style ref as image 2 ("re-ink in this style").
+3. **Character sheets:** one per character, colour, plain mid-grey background, front/side/back full body +
+   3 expression heads. Crop design refs from the manga panels. Sheets are only for design consistency.
+4. **Style frame (key step):** one fully lit 2K landscape still of the key moment in the target look, using a frame
+   from the user's reference video as STYLE-only ref plus the sheets for design. Seedance copies the *look* of its
+   reference images: flat sheets in means flat video out. The style frame is the main video reference.
+5. **Video:** Seedance 2.5, 720p, landscape (placed letterboxed in a vertical frame, like the refs).
+   Prompt = look paragraph + character locks + timed shots + sound. See `references/prompts.md`.
+6. **Edit:** letterbox into 720x1280, hook first, then the story.
+   - **Safe zones (Instagram Reels + YouTube Shorts), at 720x1280:** keep the header below y = 167 (top app UI)
+     and the main action out of the very bottom (caption, username, title). Do NOT shrink the video to fit strict
+     zones: the user found that "overkill". Keep the video FULL WIDTH.
+   - Layout after that feedback (v4 of The Night Light): header (logos) 90px tall at y=140, clip 720x405 at y=280,
+     manga strip cropped to 720x360 (about 2:1, shorter than the raw 1.73:1 strip) at y=701, leaving a 16px black
+     gap under the clip (the user wanted a gap; v5 was "almost perfect" before it). Crop strips centred,
+     but shift the crop window when heads or key shapes sit near an edge.
+   - Branding the user gave: their "DomoAI / SEEDANCE 2.5" logo image + "+" + the Claude logo with the word
+     "Claude" typed after it.
+
