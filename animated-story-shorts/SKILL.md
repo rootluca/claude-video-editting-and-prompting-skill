@@ -80,3 +80,10 @@ Exact prompts that worked are in `references/prompts.md`.
    - Branding the user gave: their "DomoAI / SEEDANCE 2.5" logo image + "+" + the Claude logo with the word
      "Claude" typed after it.
 
+## 6. Video prompt lessons
+- Too many shots in 15s rushes the key moment (the wolf got ~0.5s). Give the money shot 3-4 seconds; 5-6 shots max for 15s.
+- "Eye snaps open" style micro-actions get skipped; make the action bigger or give it its own shot.
+- Hand-drawn texture softens in motion into a smoother painted look; expect it.
+- The model may swap effects (asked for black smoke, got golden sparkles). Say what you do NOT want if it matters.
+- Small details from the style frame carry over (the smiley face on the lamp); the user liked keeping it.
+
