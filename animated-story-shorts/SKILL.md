@@ -87,3 +87,17 @@ Exact prompts that worked are in `references/prompts.md`.
 - The model may swap effects (asked for black smoke, got golden sparkles). Say what you do NOT want if it matters.
 - Small details from the style frame carry over (the smiley face on the lamp); the user liked keeping it.
 
+## 7. Hooks and formats
+- First 1-2 seconds must not be calm. Best free fix: flash-forward cold open (the scariest frame, ~1.5s, with a
+  sound hit), then cut back to the calm start. Alternatives: open on the character's most striking close-up, or the
+  manga-to-anime split screen.
+- Viral formats from the user's refs: manga strip under the anime clip (strip changes every ~4-5s);
+  process-vs-result split screens (Blender blockout vs AI result); reaction hook + tutorial ("Day 8 of becoming an
+  AI animator", the user's SPECIAL reference: reaction face with the clip over his phone, then a white
+  motion-graphics tutorial, then "Comment MANGA" CTA). Comment-for-DM CTAs work for this user.
+
+## 8. Assets in this skill
+- `assets/domoai-seedance-logo.png`: the user's "DomoAI / SEEDANCE 2.5" logo (transparent PNG).
+- `assets/claude-logo.png`: the Claude logo the user gave (transparent PNG, 94px, use small).
+- `assets/header-domoai-claude.png`: the ready-made header (DomoAI logo + "+" + Claude logo + "Claude"),
+  720 wide; crop to its bounding box and scale to 90px tall for the split layout.
