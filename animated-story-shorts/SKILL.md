@@ -20,6 +20,9 @@ Exact prompts that worked are in `references/prompts.md`.
 - **Test cheap before expensive:** one 15-credit still (style frame) before a 470-credit video.
 - **Be honest in reviews:** check results frame by frame at full resolution, list what works and what is off.
 - Original characters only. No real people's faces without consent, no existing copyrighted characters.
+- **Keep this skill growing.** Whenever the user says they like something (a look, a layout, a prompt, a habit),
+  add it to the right section here, then commit and push it to their GitHub repo
+  (rootluca/claude-video-editting-and-prompting-skill). The cloud container is temporary; GitHub is the saved copy.
 
 ## 2. Taste: what this user likes and dislikes
 - LIKES: **hand-drawn illustration** look (their "dog vs ghost" reference): loose visible pencil and ink lines with
