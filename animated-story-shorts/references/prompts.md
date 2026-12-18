@@ -1,4 +1,6 @@
-# Prompts that worked (The Night Light, 2026-12-18)
+# Prompts that worked
+
+# The Night Light (2026-12-18)
 
 All with GPT Image 2.6 Sunburst (22008) unless noted. Reference images listed in order.
 
@@ -88,4 +90,57 @@ Shot 7 (11.5-13s): The puppy barks; on the wall the giant wolf shadow lunges and
 Shot 8 (13-15s): Warm amber light returns. The puppy curls up in the arms of the sleeping boy, who hugs it without waking. On the wall behind them the puppy's shadow is small and normal again. Hold on the calm moment.
 
 Sound: quiet night ambience, a wardrobe creak, a small low growl, a deep wolf snarl, a burst as the shadow shatters, then silence and a soft puppy sigh.
+```
+
+# Reaction hook (2026-12-18)
+
+## Start frame (GPT Image 2.6, 2K portrait, 15 credits; refs: [user's character photo thinking, user's character photo holding a phone])
+Result: hands and room good; face lit flat from the front (see SKILL.md section 8 lighting lesson).
+
+```
+A real, unretouched photo of the young man from image 1 and image 2, taken from a phone camera on a tripod in his room at night. It must look like a frame from a real creator's video, not an AI render or a stock photo.
+
+IDENTITY (match image 1 and image 2 exactly): same face, same thin metal rectangular glasses, same short dense black curly hair with a few loose curls falling on the forehead, same olive-tan skin, same black crew-neck knit sweater. Real skin: visible pores, faint stubble shadow on the jaw and upper lip, slight natural shine on the nose and forehead, small natural asymmetries. No smoothing, no beauty filter, no plastic or over-symmetrical face.
+
+FRAMING (vertical 9:16, this exact layout): camera at his eye level, straight on, about 1 metre away. His head sits in the top third of the frame, top of the hair a little below the top edge, chin at about 38% from the top. Below that, his chest and shoulders. At the bottom of the frame his hands hold a black smartphone sideways (landscape, as if watching a video), at lower-chest height, screen facing him; we see the back of the phone and his fingers wrapped naturally around its edges, five fingers per hand. The middle of the frame (his chest) is plain dark sweater with nothing important in it.
+
+POSE AND EXPRESSION: he is sitting, leaning in very slightly, looking down at the phone screen with calm, focused attention. Relaxed face, lips closed, eyebrows neutral. Eyes clearly looking down at the screen through the glasses.
+
+ROOM (distinctive retro tech room, behind him, soft and out of focus): dark wooden shelves packed with old camcorders, vintage film cameras, film reels in tin cans and stacks of VHS tapes with plain unlabeled spines. One small glowing neon sign on the wall over his shoulder, shaped like a simple film camera outline (an icon, no letters), in warm pink-red. A small warm tungsten desk lamp off to one side. Everything behind him is softly blurred by shallow depth of field. No posters, no readable text, letters, labels or logos anywhere in the image.
+
+LIGHT: night interior. Main light is the cool blue-white glow from the phone screen lighting his face from below, mixed with warm tungsten light from the lamp on one side, and a faint pink rim from the neon sign on his hair and shoulder. Moody but his face is clearly lit and readable. Natural falloff, dark corners.
+
+CAMERA LOOK: phone camera photo, slight digital noise in the shadows, natural colours, a little highlight bloom on the neon and the lamp, realistic depth of field. Not cinematic colour grading, not glossy, not over-sharpened.
+```
+
+## Video (Seedance 2.5, 10s, 720p, portrait, sound on, 315 credits; refs: [start frame])
+Result: arc came through; lighting barely changed; he spoke two lines; grimace at ~5s cut in the edit.
+
+```
+=== REFERENCE ===
+<<<image_1>>> = the man, his glasses, curly hair, black sweater, the way he holds the phone, the framing and the whole retro tech room (shelves with old camcorders, film cameras, film reels, VHS tapes, the pink-red neon film-camera sign, the warm desk lamp on the right). Use it for person, framing and room. Do NOT copy its flat, over-sharpened face lighting: use the LIGHTING section below from the very first frame.
+
+=== SHOT SETUP ===
+Single continuous shot, 10 seconds, no cuts. Vertical 9:16. A phone camera on a tripod at his eye level, straight on, locked off: no pan, no zoom, no handheld shake, only the faintest tripod micro-vibration and one small autofocus breath when he leans in. Framing stays exactly like image 1 the whole time: his head in the top part of the frame, chest in the middle, both hands holding the black phone sideways (landscape) at the bottom of the frame. The phone stays at the bottom of the frame for the whole clip, the screen always faces him and is never visible to us. His hands stay in roughly the same place the whole time (only small natural adjustments of the thumbs and fingers).
+
+=== LIGHTING (whole clip, from frame one) ===
+Night, dim room. The key light on his face is the warm tungsten desk lamp on the right of the frame: soft warm orange light on the right side of his face (right cheek, right side of the nose and forehead, right ear), falling off softly across his face. The left side of his face sits in soft, slightly cooler shadow, darker but readable. The phone adds only a faint cool blue-white glow from below on his chin, lips and under the nose, and a small faint reflection of the glowing screen in the lower part of his glasses lenses; the glow flickers very slightly as the video on the screen changes. A thin pink-red rim from the neon sign on the top-right edge of his hair and right shoulder. Real contrast, true dark shadows, soft shadow edges. No flat frontal light, no shiny hotspots on the forehead or nose, no HDR look.
+
+=== REACTION, BEAT BY BEAT ===
+He is watching an amazing video on his phone. His reaction must look like a real person, not an actor: readable, but small, spontaneous and slightly imperfect. Each beat flows into the next with no resets.
+0.0-1.5s: calm and focused, eyes on the screen. Within the first half second his brows relax from the slight frown in image 1 to neutral. One natural blink. His right thumb shifts slightly on the phone edge. Slow natural breathing, shoulders rise and fall a little.
+1.5-3.5s: something on the screen catches him. His brows pull together slightly and his eyes narrow a touch; he leans his head in about 5 cm toward the phone, completely still for a moment, lips slightly parted: "wait, what?".
+3.5-5.0s: an impact moment on the screen: a quick small wince, eyes squeeze for a split second, head pulls back a few centimetres, lips press together, a short sharp exhale through the nose ("ooh").
+5.0-7.0s: a disbelieving smile builds slowly over about one second, one corner of the mouth first, slightly uneven, with a small squint around the eyes; a tiny slow head shake ("no way"). Eyes stay on the screen.
+7.0-8.3s: a second, bigger reaction: eyebrows rise, lips purse, a slow exhale; he blinks once.
+8.3-10.0s: his eyes lift from the phone straight up into the camera lens. Eyebrows raised, mouth slightly open as if about to say "how?", but silent. He holds that look into the lens until the end, with a natural blink around 9.3s and slight breathing movement. The phone stays at the bottom of the frame.
+
+=== REALISM ===
+Real skin: visible pores, faint stubble on the jaw and upper lip, natural slight shine only where the lamp hits. Curly hair with individual strands that move slightly with his head. Glasses stay solid and correctly placed, reflections move naturally with his head. Hands: five fingers each, stable, no morphing. Everything slightly imperfect and spontaneous, nothing choreographed-looking; real weight and real timing. Phone-camera look: natural colours, slight noise in the shadows, a little bloom on the neon and the lamp.
+
+=== AUDIO ===
+Quiet room tone recorded by a phone: a faint electrical hum from the neon sign, his breathing, the short nose exhale at the wince, a soft breath-laugh at the smile, a tiny creak of the chair when he leans in. No speech, no voice, no music, no sound from the phone.
+
+=== NEGATIVES ===
+No cuts, no camera movement, no zoom, no slow motion. No speech or lip-sync. Phone screen never visible to the camera. No extra people, no text, captions, subtitles, logos or watermarks. No smooth or plastic AI skin, no beauty filter, no morphing face or hands, no exaggerated cartoon expressions, no flat frontal lighting.
 ```

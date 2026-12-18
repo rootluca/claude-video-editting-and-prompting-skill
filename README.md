@@ -29,6 +29,7 @@ animated-story-shorts/
 ```
 
 First project made with it: **The Night Light**, a puppy whose shadow becomes a giant wolf to protect a sleeping boy.
+It also covers realistic AI people: a reusable reaction hook for tutorial reels and the prompt structure that makes AI footage look real.
 
 ## Install
 

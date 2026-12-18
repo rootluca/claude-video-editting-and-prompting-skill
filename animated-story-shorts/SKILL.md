@@ -1,6 +1,6 @@
 ---
 name: "animated-story-shorts"
-description: "Make short hand-drawn-style animated story Reels (and manga-to-anime split screens) with DomoAI: analyse reference videos, write the story, build manga pages, character sheets and style frames, write the Seedance video prompt, and plan the hook. Use when the user wants an AI-animated story short, a manga page, character sheets, or to analyse viral animation references. Always get the user's explicit 'generate' before spending credits."
+description: "Make short hand-drawn-style animated story Reels (and manga-to-anime split screens) with DomoAI: analyse reference videos, write the story, build manga pages, character sheets and style frames, write the Seedance video prompt, and plan the hook. Use when the user wants an AI-animated story short, a manga page, character sheets, or to analyse viral animation references. Also covers realistic AI people (reaction hooks, phone-footage realism). Always get the user's explicit 'generate' before spending credits."
 ---
 
 # Animated story shorts with DomoAI
@@ -98,7 +98,45 @@ Exact prompts that worked are in `references/prompts.md`.
   AI animator", the user's SPECIAL reference: reaction face with the clip over his phone, then a white
   motion-graphics tutorial, then "Comment MANGA" CTA). Comment-for-DM CTAs work for this user.
 
-## 8. Assets in this skill
+## 8. Realistic AI people (lessons from the user's realism reference, 2026-12)
+Prompt structure that makes Seedance footage read as real (from a viral creator's on-screen prompt):
+1. **Reference map:** give every image a job. Start frame = person, framing, room. Identity refs say
+   "identity only: ignore the sunglasses / shirt". Separate refs for props and wardrobe, each "ignore everything else".
+2. **Shot setup:** one continuous shot, no cuts. Say what the camera is (phone selfie, phone on tripod) and fake its
+   flaws: handheld micro-shake from breathing (or faint tripod vibration), autofocus that breathes or hunts once,
+   auto-exposure nudges. "No stabilizer, no cinematic moves."
+3. **Beats with exact seconds** (0.0-1.5s, 1.5-3.5s...), each ending "flows into the next" so nothing resets.
+   Map every key word or moment to one micro-gesture (brow lift, chin dip, small head shake). Give the eye-line
+   (on the lens, drifts, natural blinks).
+4. **Ambient life:** breeze in hair, background movement, room sounds.
+5. **Realism lines:** visible pores, faint stubble, shine only where light hits, no beauty filter, no plastic or
+   over-symmetrical AI face, "everything slightly imperfect and spontaneous, nothing choreographed-looking; real
+   weight, real timing". Phone-mic audio.
+6. **Negatives:** no cuts, no slow motion, no gimbal, no morphing face or hands, no text or logos.
+What makes a reaction look AI (the user's first attempt): one big expression held for seconds, reacting to
+nothing visible, a frozen body (no breathing or fidgeting), an instant perfectly symmetric smile, waxy skin,
+even beauty-style lighting.
+**Lighting lesson:** Seedance keeps the start image's lighting even when the prompt asks to relight; it barely
+changed. Fix the light in the still first (an edit, ~15 credits), not in the video prompt. A local ffmpeg grade
+(side gradient multiply at ~35%, warm tint, vignette, less sharpening, grain) helps a little but cannot change
+light direction. In the still, ask for light that clearly comes from lamps visible in the room, one side in shadow.
+**Seedance may speak** even when told "no speech": it said "Wait... what?" and "How?". Transcribe and check.
+
+## 9. The reusable reaction hook (the user's character)
+- Purpose: one reaction clip reused at the start of every tutorial reel, with each reel's result clip pasted over
+  the middle, like the SPECIAL reference. The phone screen never has to look real: the overlay covers it.
+- Character: young man, curly black hair, thin metal glasses, black knit sweater. Room: retro tech room (shelves of
+  old camcorders, film cameras, reels, VHS), pink-red neon film-camera icon, warm desk lamp. Tripod camera.
+- Layout: face in the top part, hands holding the phone sideways at the bottom. At 720x1280 the result clip goes
+  720x405 at y=690; the hands show below it.
+- Reaction arc (10s, varied so it fits any clip): calm and focused, lean-in "wait, what?", impact moment, slow
+  uneven smile with a small head shake, a second bigger reaction, then he looks up into the lens with a "how?" face.
+- The user cut a squeezed-eyes grimace at 4.79-5.21s ("very very... gotta cut that off"): avoid big winces/grimaces.
+  They judged the result usable after a light grade.
+- Cost: start frame 15 (GPT Image 2.6, 2K portrait) + video 315 (Seedance 2.5, 10s, 720p portrait).
+- Prompts: `references/prompts.md` ("Reaction hook").
+
+## 10. Assets in this skill
 - `assets/domoai-seedance-logo.png`: the user's "DomoAI / SEEDANCE 2.5" logo (transparent PNG).
 - `assets/claude-logo.png`: the Claude logo the user gave (transparent PNG, 94px, use small).
 - `assets/header-domoai-claude.png`: the ready-made header (DomoAI logo + "+" + Claude logo + "Claude"),
