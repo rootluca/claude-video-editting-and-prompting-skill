@@ -1,6 +1,6 @@
 ---
 name: "animated-story-shorts"
-description: "Make short hand-drawn-style animated story Reels (and manga-to-anime split screens) with DomoAI: analyse reference videos, write the story, build manga pages, character sheets and style frames, write the Seedance video prompt, and plan the hook. Use when the user wants an AI-animated story short, a manga page, character sheets, or to analyse viral animation references. Also covers realistic AI people (reaction hooks, phone-footage realism). Always get the user's explicit 'generate' before spending credits."
+description: "Make short hand-drawn-style animated story Reels (and manga-to-anime split screens) with DomoAI: analyse reference videos, write the story, build manga pages, character sheets and style frames, write the Seedance video prompt, and plan the hook. Use when the user wants an AI-animated story short, a manga page, character sheets, or to analyse viral animation references. Also covers realistic AI people (reaction hooks, phone-footage realism) and tutorial reels in the white-grid SPECIAL format. Always get the user's explicit 'generate' before spending credits."
 ---
 
 # Animated story shorts with DomoAI
@@ -136,8 +136,52 @@ light direction. In the still, ask for light that clearly comes from lamps visib
 - Cost: start frame 15 (GPT Image 2.6, 2K portrait) + video 315 (Seedance 2.5, 10s, 720p portrait).
 - Prompts: `references/prompts.md` ("Reaction hook").
 
+## 11. Tutorial reels in the SPECIAL format (first one: "how to make animations like this", 2026-12-19)
+Built as code (HTML/CSS/JS rendered frame by frame), not in an editor. Template: `templates/tutorial-reel/`.
+- Structure: reaction hook (Section 9) with the viral clip pasted over the middle and "HOW TO / DO THIS"
+  (Bangers, white, black stroke) for about 9.6s, then the voiceover starts on the white tutorial layout:
+  result card, the 3 steps, the tool recording, "Hit generate", the result, "Comment KEYWORD".
+- Look (copied from the SPECIAL reference, the user wanted it "very similar"): white background with a faint
+  54px grid, orange #F07A2B, peach #FDDCC6 keyword boxes with orange bars at the ends, ink #151515. Header:
+  @domo.tutorials left, small dark DomoAI logo centre (`assets/domoai-logo-dark-header.png`), "AI animation" right.
+  Orange-bordered cards with a small corner square and pill tags, step tabs, and a design-app cursor with an
+  orange name tag. The cursor name is **"Domo"**.
+- Headlines: 2-6 word chunks that follow the voiceover word by word; the peach box grows with its words
+  (never show an empty peach box first).
+- No "Day N" line. No captions (the user adds them). Credit the viral creator in the post caption, not on screen,
+  and keep their watermark in the clip.
+- Logos: no logo in the intro/hook ("avoid using the domoai logo in intro"). In the header keep it small
+  (about 40px tall); the user said "smaller" to 60px. The DomoAI logo's lettering is white, so use the dark
+  version on white.
+- Never show the reference images inside the screen recording. Paint them out of the recording (ffmpeg drawbox)
+  and pop them in as separate cards above or below it, then fly them into the upload box.
+- Style reference = screenshots of the viral video (cropped, no watermark).
+- Fill the frame: the lower half must not sit empty (add a card, e.g. the story prompt typing).
+- Only say what the tool really does. The user cut "It turns it into timed shots, camera moves and sounds"
+  because it was not checked. Script line they asked for: "First, open domoai dot app, then head to InkoAI Agent".
+- InkoAI Agent lives inside DomoAI (domoai.app -> InkoAI Agent -> Skills -> "Anime Video" -> add style frame and
+  character sheets -> describe the story). Spell it "Inko A.I. Agent" and "domoai dot app" for ElevenLabs.
+- Recordings can come from two accounts: crop out the sidebar with the name and credits.
+
+### Build notes (what worked)
+- Pre-extract every clip as JPG frames at 30fps; each frame sets `img.src` and waits for `img.decode()`.
+  Render with Playwright from Node (`require('playwright')`), pipe JPEG screenshots into ffmpeg (image2pipe, crf 17).
+  About 9 minutes for 48s on the cloud box. Check with stills first (`node render.js stills 11.2 35.4 ...`).
+- Fonts from jsdelivr @fontsource: Bangers, Plus Jakarta Sans 800/700, Poppins 500/600.
+- Voiceover: transcribe with faster-whisper (word timestamps) and drive every beat from word times.
+- Changing the voiceover without redoing everything: the user records only the new sentence; cut the old
+  words at silences (silencedetect), splice the new take in (loudnorm to the same level), and put a time-map
+  function in `timeline.js` (`V(t)` = old voiceover time -> new global time). Every beat keyed to old word times
+  then moves by itself; check for cards that would get squeezed into the cut and drop them.
+- Audio: reaction voice at full level, viral clip audio at about 0.38 under it, voiceover from the end of the hook,
+  short soft clicks at cursor clicks, the result's own audio at about 0.22, final loudnorm I=-14.
+- libx264 needs even sizes (720x404, not 720x405).
+
 ## 10. Assets in this skill
 - `assets/domoai-seedance-logo.png`: the user's "DomoAI / SEEDANCE 2.5" logo (transparent PNG).
 - `assets/claude-logo.png`: the Claude logo the user gave (transparent PNG, 94px, use small).
 - `assets/header-domoai-claude.png`: the ready-made header (DomoAI logo + "+" + Claude logo + "Claude"),
   720 wide; crop to its bounding box and scale to 90px tall for the split layout.
+- `assets/domoai-logo-dark-header.png`: DomoAI robot + "DomoAI" with dark lettering, for white backgrounds.
+- `templates/tutorial-reel/`: `index.html` (layout), `timeline.js` (all timing, keyed to voiceover word times),
+  `render.js` (stills or full video). Clip frames and assets are not included; rebuild them per reel.

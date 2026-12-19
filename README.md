@@ -25,11 +25,14 @@ animated-story-shorts/
 ├── SKILL.md              # the workflow, rules, prices and lessons
 ├── references/
 │   └── prompts.md        # the exact prompts that worked, with notes on each result
-└── assets/               # header logos for the edit
+├── assets/               # header logos for the edit
+└── templates/
+    └── tutorial-reel/    # code for white-grid tutorial reels (HTML + JS, rendered with Playwright)
 ```
 
 First project made with it: **The Night Light**, a puppy whose shadow becomes a giant wolf to protect a sleeping boy.
 It also covers realistic AI people: a reusable reaction hook for tutorial reels and the prompt structure that makes AI footage look real.
+And tutorial reels: a white-grid motion-graphics layout built as code and cut to the voiceover word by word.
 
 ## Install
 

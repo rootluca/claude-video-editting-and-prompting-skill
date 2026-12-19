@@ -1,0 +1,155 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Bangers;src:url(assets/fonts/bangers-latin-400-normal.woff2)}
+@font-face{font-family:Jak;font-weight:800;src:url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:Jak;font-weight:700;src:url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2)}
+@font-face{font-family:Pop;font-weight:500;src:url(assets/fonts/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Pop;font-weight:600;src:url(assets/fonts/poppins-latin-600-normal.woff2)}
+:root{--or:#F07A2B;--peach:#FDDCC6;--ink:#151515}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fafafa}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+ background-color:#fbfbfb;
+ background-image:linear-gradient(#eeeeee 1.5px,transparent 1.5px),linear-gradient(90deg,#eeeeee 1.5px,transparent 1.5px);
+ background-size:54px 54px;background-position:0 0}
+.abs{position:absolute}
+.hide{opacity:0}
+/* header */
+#header{left:0;top:0;width:1080px;height:110px;font-family:Pop;font-weight:600;font-size:30px;color:var(--ink)}
+#header .l{position:absolute;left:54px;top:44px}
+#header .r{position:absolute;right:54px;top:44px}
+#header .m{position:absolute;left:0;right:0;top:40px;text-align:center;color:var(--or);font-size:30px;letter-spacing:10px}
+/* cards */
+.card{border:3px solid var(--or);background:#000;overflow:visible}
+.card img.media{width:100%;height:100%;object-fit:cover;display:block}
+.card .sq{position:absolute;right:-9px;top:-9px;width:16px;height:16px;background:var(--or)}
+.pill{position:absolute;left:16px;top:16px;background:#fff;border-radius:999px;padding:6px 18px 6px 14px;
+ font-family:Pop;font-weight:500;font-size:24px;color:#222;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.pill:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--or);margin-right:9px;vertical-align:3px}
+/* headline */
+.hl{position:absolute;left:40px;width:1000px;text-align:center;font-family:Jak;font-weight:800;color:var(--ink);letter-spacing:-2px;white-space:nowrap}
+.hl .w{display:inline-block;margin:0 9px}
+.hl .box{display:inline-block;position:relative;background:var(--peach);padding:0 12px;margin:0 6px}
+.hl .box:before,.hl .box:after{content:"";position:absolute;top:-6px;bottom:-6px;width:5px;background:var(--or)}
+.hl .box:before{left:-3px}.hl .box:after{right:-3px}
+.hl .box .w{margin:0 6px}
+/* chips */
+.chip{position:absolute;border:2.5px solid var(--ink);border-radius:999px;padding:10px 28px;font-family:Pop;font-weight:500;font-size:32px;background:#fff;color:var(--ink);white-space:nowrap}
+/* tabs */
+.tab{position:absolute;width:304px;height:66px;border:2.5px solid #dcdcdc;border-radius:16px;background:#fff;font-family:Pop;font-weight:600;font-size:26px;color:#aaa}
+.tab .n{position:absolute;left:12px;top:11px;width:40px;height:40px;border-radius:8px;background:#e8e8e8;color:#999;text-align:center;line-height:40px;font-size:24px}
+.tab .t{position:absolute;left:66px;top:14px}
+.tab.on{border-color:var(--ink);color:var(--ink)}
+.tab.on .n{background:var(--or);color:#fff}
+/* callouts */
+.call{position:absolute;background:var(--peach);color:#3a1d08;border-radius:999px;padding:8px 22px;font-family:Pop;font-weight:500;font-size:27px;white-space:nowrap}
+.line{position:absolute;height:3px;background:var(--or);transform-origin:0 50%}
+.dot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--or);margin:-7px 0 0 -7px}
+/* inner white cards */
+.wcard{position:absolute;background:#fff;border:2.5px solid var(--ink);border-radius:28px}
+.lab{font-family:Pop;font-weight:600;font-size:22px;color:var(--or);letter-spacing:2px}
+.thumb{position:absolute;overflow:hidden;border:2.5px solid var(--or);background:#000}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tc{position:absolute;font-family:Pop;font-weight:500;font-size:20px;color:#777}
+.cchip{position:absolute;background:#f3f3f3;border-radius:12px;padding:8px 18px;font-family:Pop;font-weight:500;font-size:26px;color:#222;white-space:nowrap}
+/* cursor */
+#cursor{left:0;top:0;width:60px;height:60px;z-index:50}
+#cursor .tag{position:absolute;left:26px;top:40px;background:var(--or);color:#fff;font-family:Pop;font-weight:600;font-size:22px;padding:3px 12px;border-radius:7px}
+/* hook */
+#hook{left:0;top:0;width:1080px;height:1920px;background:#000;z-index:40}
+#hookTitle{position:absolute;right:56px;top:775px;font-family:Bangers;font-size:136px;line-height:.95;color:#fff;text-align:right;
+ -webkit-text-stroke:12px #000;paint-order:stroke fill;letter-spacing:3px}
+/* cta */
+#cta1{left:0;width:1080px;text-align:center;font-family:Jak;font-weight:800;font-size:118px;color:var(--ink);letter-spacing:-3px}
+#cta2{left:0;width:1080px;text-align:center}
+#cta2 span{display:inline-block;position:relative;background:var(--peach);padding:0 30px;font-family:Jak;font-weight:800;font-size:190px;line-height:1.05;color:var(--ink);letter-spacing:-5px}
+#cta2 span:before,#cta2 span:after{content:"";position:absolute;top:-10px;bottom:-10px;width:7px;background:var(--or)}
+#cta2 span:before{left:-4px}#cta2 span:after{right:-4px}
+#cta3{left:0;width:1080px;text-align:center;font-family:Pop;font-weight:500;font-size:44px;color:#444}
+#input{left:120px;width:840px;height:110px;border:2.5px solid var(--ink);border-radius:55px;background:#fff}
+#input .av{position:absolute;left:22px;top:25px;width:56px;height:56px;border-radius:50%;background:#e9e2dc}
+#input .tx{position:absolute;left:100px;top:28px;font-family:Pop;font-weight:600;font-size:40px;color:var(--ink)}
+#input .send{position:absolute;right:20px;top:22px;width:62px;height:62px;border-radius:50%;background:var(--or);color:#fff;text-align:center;line-height:60px;font-size:36px;font-family:Pop;font-weight:600}
+#gen{left:300px;width:480px;height:120px;border-radius:60px;background:var(--ink);color:#fff;text-align:center;line-height:118px;font-family:Pop;font-weight:600;font-size:46px}
+#gen b{color:var(--or)}
+#badge{background:#fff;border:2.5px solid var(--ink);border-radius:24px;padding:18px 30px;font-family:Pop;font-weight:600;font-size:32px;color:var(--ink);white-space:nowrap}
+#badge:before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--or);margin-right:14px;vertical-align:4px}
+</style></head>
+<body><div id="stage">
+
+<div id="header" class="abs"><div class="l">@domo.tutorials</div><div class="m"><img src="assets/logo_header.png" style="height:40px;margin-top:-4px"></div><div class="r">AI animation</div></div>
+
+<!-- S1 top card -->
+<div id="cardTop" class="abs card" style="left:54px;top:150px;width:972px;height:547px"><img class="media" id="imgTop"><div class="sq"></div><div class="pill" id="pillTop">going viral</div></div>
+<div id="chip1" class="chip" style="left:222px;top:985px">3 images</div>
+<div id="chip2" class="chip" style="left:580px;top:985px">1 prompt</div>
+<div id="prm" class="wcard" style="left:54px;top:1095px;width:972px;height:340px">
+ <div class="abs" style="left:34px;top:26px;font-family:Pop;font-weight:600;font-size:30px;color:var(--ink)"><span style="color:var(--or)">✦</span> Your story</div>
+ <div class="abs" style="right:30px;top:26px;background:var(--ink);color:#fff;border-radius:999px;padding:4px 16px;font-family:Pop;font-weight:500;font-size:22px">InkoAI Agent</div>
+ <div id="prmTx" class="abs" style="left:34px;top:86px;width:900px;font-family:Pop;font-weight:500;font-size:29px;line-height:1.45;color:#333"></div>
+</div>
+
+<!-- tabs -->
+<div id="tabs" class="abs" style="left:54px;top:0;width:972px;height:66px">
+ <div class="tab" id="tab1" style="left:0"><div class="n">1</div><div class="t">Style frame</div></div>
+ <div class="tab" id="tab2" style="left:334px"><div class="n">2</div><div class="t">Characters</div></div>
+ <div class="tab" id="tab3" style="left:668px"><div class="n">3</div><div class="t">Your story</div></div>
+</div>
+
+<!-- step 1 -->
+<div id="stA" class="abs card" style="left:54px;top:370px;width:640px;height:360px"><img class="media" src="assets/style_4.5.png"><div class="sq"></div><div class="pill">style reference</div></div>
+<div id="stB" class="abs card" style="left:474px;top:775px;width:552px;height:310px"><img class="media" src="assets/style_1.2.png"><div class="sq"></div></div>
+<div id="stC" class="abs card" style="left:54px;top:1135px;width:552px;height:310px"><img class="media" src="assets/style_21.5.png"><div class="sq"></div></div>
+<div id="co1"><div class="line" style="left:560px;top:520px;width:200px;transform:rotate(-14deg)"></div><div class="dot" style="left:560px;top:521px"></div><div class="call" style="left:730px;top:448px">pencil lines</div></div>
+<div id="co2"><div class="line" style="left:330px;top:925px;width:250px"></div><div class="dot" style="left:580px;top:926px"></div><div class="call" style="left:70px;top:900px">paper texture</div></div>
+<div id="co3"><div class="line" style="left:470px;top:1290px;width:200px"></div><div class="dot" style="left:470px;top:1291px"></div><div class="call" style="left:640px;top:1264px">warm vs cold light</div></div>
+
+<!-- step 2 -->
+<div id="shP" class="abs card" style="left:54px;top:370px;width:972px;height:543px;background:#fff"><img class="media" src="assets/puppy-sheet.png" style="object-fit:contain"><div class="sq"></div><div class="pill">PUPPY</div></div>
+<div id="shB" class="abs card" style="left:54px;top:950px;width:972px;height:543px;background:#fff"><img class="media" src="assets/boy-sheet.png" style="object-fit:contain"><div class="sq"></div><div class="pill">BOY</div></div>
+<div id="badge" class="abs" style="left:250px;top:1390px">made in DomoAI · AI Image</div>
+
+<!-- step 3 recording -->
+<div id="rec" class="abs card" style="left:54px;top:370px;width:972px;height:547px"><img class="media" id="imgRec"><div class="sq"></div><div class="pill">InkoAI Agent</div></div>
+<div id="refsLab" class="abs lab" style="left:54px;top:955px">REFERENCES</div>
+<div id="r0" class="thumb"><img src="assets/style_4.5.png"></div>
+<div id="r1" class="thumb"><img src="assets/style_1.2.png"></div>
+<div id="r2" class="thumb"><img src="assets/style_21.5.png"></div>
+<div id="r3" class="thumb" style="background:#fff"><img src="assets/puppy-sheet.png"></div>
+<div id="r4" class="thumb" style="background:#fff"><img src="assets/boy-sheet.png"></div>
+
+<div id="tl" class="wcard" style="left:54px;top:960px;width:972px;height:500px">
+ <div class="lab abs" style="left:34px;top:26px">SHOTS</div>
+ <div id="shots"></div>
+ <div id="playhead" class="abs" style="top:62px;width:4px;height:128px;background:var(--ink)"></div>
+ <div class="lab abs" id="camLab" style="left:34px;top:232px">CAMERA</div>
+ <div id="cam"><div class="cchip" style="left:34px;top:272px">slow push-in</div><div class="cchip" style="left:254px;top:272px">close-up</div><div class="cchip" style="left:424px;top:272px">low angle</div><div class="cchip" style="left:604px;top:272px">wide side view</div></div>
+ <div class="lab abs" id="sndLab" style="left:34px;top:358px">SOUND</div>
+ <div id="snd" class="abs" style="left:34px;top:396px;width:904px;height:70px"></div>
+</div>
+
+<!-- generate + result -->
+<div id="gen" class="abs" style="top:1110px">Generate <b>↑</b></div>
+<div id="cardRes" class="abs card" style="left:54px;top:150px;width:972px;height:547px"><img class="media" id="imgRes"><div id="genr" class="abs" style="left:0;top:0;width:100%;height:100%;background:linear-gradient(100deg,#1b1b1b 30%,#3a3a3a 50%,#1b1b1b 70%);background-size:300% 100%;color:#ddd;font-family:Pop;font-weight:500;font-size:34px;text-align:center;line-height:541px">generating…</div><div class="sq"></div><div class="pill">the result</div></div>
+
+<!-- CTA -->
+<div id="cta1" class="abs" style="top:760px">Comment</div>
+<div id="cta2" class="abs" style="top:900px"><span>ANIME</span></div>
+<div id="cta3" class="abs" style="top:1120px">and I'll send you my prompts.</div>
+<div id="input" class="abs" style="top:1210px"><div class="av"></div><div class="tx" id="intx"></div><div class="send">↑</div></div>
+<div id="ctaT" class="abs" style="left:54px;top:1355px;width:972px;height:150px"></div>
+
+<!-- headlines -->
+<div id="hlMid" class="hl" style="top:800px;font-size:84px"></div>
+<div id="hlTop" class="hl" style="top:150px;font-size:70px"></div>
+
+<!-- cursor -->
+<div id="cursor" class="abs"><svg width="44" height="54" viewBox="0 0 22 27"><path d="M2 2 L2 22 L7.5 17 L11 25 L14.5 23.5 L11 16 L18.5 16 Z" fill="#151515" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><div class="tag">Domo</div></div>
+
+<!-- hook -->
+<div id="hook" class="abs"><img id="imgReact" style="position:absolute;left:0;top:0;width:1080px;height:1920px"><img id="imgVhook" style="position:absolute;left:0;top:1035px;width:1080px;height:606px"><div id="hookTitle">HOW TO<br>DO THIS</div></div>
+
+</div>
+<script src="timeline.js"></script>
+</body></html>
