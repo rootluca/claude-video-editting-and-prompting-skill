@@ -192,6 +192,15 @@ the FIRST cut, then run the self-review checklist at the end before showing anyt
 - Use the tool's real button for "Hit generate" (the send button in the recording), not a made-up Generate card.
 - No glitch frames: hold the last good frame before the UI clears (the empty grey box after send looked broken).
 
+### Instagram / Shorts safe zones (missed until v15)
+- At 1080x1920 keep everything that matters out of: the top bar (y < 220), the caption + username area
+  (y > 1500), and the like/comment/share column on the right (x > 940 for y 1050-1500).
+- Do it by scaling the whole tutorial layout into the safe area, not by cramming: one wrapper
+  (`#safe`, `transform: translate(97px,215px) scale(0.82)`) holds header, cards, checklist, CTA and cursor.
+  The grid background stays full-bleed. The user called a too-small, boxed-in layout "overkill": keep it wide.
+- The hook too: the viral clip over the reaction must end above y 1500 (960x539 at x 60, y 960).
+- Check it: draw the three zones as red boxes over frames from every section before rendering.
+
 ### Fill the frame, no dead beats
 - The bottom half must never sit empty. During the recording, show a step checklist card under it
   (Go to domoai.app / Open InkoAI Agent / Pick the Anime Video skill / Add your 3 images / Describe your story /
@@ -227,6 +236,7 @@ Make a sheet of one frame every 0.5s and measure loudness per section, then chec
 - cursor idle drift; text overlapping faces, cards or the header
 - hook vs voiceover loudness; music present, simple, ducked, not too loud
 - logo only in the header, small; nothing on screen the user said to avoid
+- nothing important inside the Instagram/Shorts red zones (top bar, caption area, right-side buttons)
 
 ### Build notes
 - Pre-extract every clip as JPG frames at 30fps; each frame sets `img.src` and waits for `img.decode()`.

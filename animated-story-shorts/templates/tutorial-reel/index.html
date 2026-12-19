@@ -86,6 +86,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#fafafa}
 #badge:before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--or);margin-right:14px;vertical-align:4px}
 </style></head>
 <body><div id="stage">
+<!-- whole tutorial layout scaled into the Instagram/Shorts safe area (top bar, caption, right-side buttons) -->
+<div id="safe" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:translate(97px,215px) scale(0.82)">
 
 <div id="header" class="abs"><div class="l">@domo.tutorials</div><div class="m"><img src="assets/logo_header.png" style="height:40px;margin-top:-4px"></div><div class="r">AI animation</div></div>
 
@@ -121,8 +123,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#fafafa}
 
 <!-- step 3 recording -->
 <div id="rec" class="abs card" style="left:54px;top:370px;width:972px;height:547px"><div id="recClip" style="position:absolute;inset:0;overflow:hidden"><img class="media" id="imgRec" style="transform-origin:0 0"><div id="recHL" style="position:absolute;border:5px solid #F07A2B;border-radius:14px;box-shadow:0 0 0 4px rgba(240,122,43,.28),0 0 34px rgba(240,122,43,.75);opacity:0"></div></div><div class="sq"></div><div class="pill">InkoAI Agent</div></div>
-<div id="steps" class="abs" style="left:54px;top:975px;width:972px;height:420px;background:#fff;border:2.5px solid #eadfd6;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.06)"><div class="srow" id="sr0" style="top:24px"><span class="sn">1</span><span class="st">Go to domoai.app</span></div><div class="srow" id="sr1" style="top:86px"><span class="sn">2</span><span class="st">Open InkoAI Agent</span></div><div class="srow" id="sr2" style="top:148px"><span class="sn">3</span><span class="st">Pick the Anime Video skill</span></div><div class="srow" id="sr3" style="top:210px"><span class="sn">4</span><span class="st">Add your 3 images</span></div><div class="srow" id="sr4" style="top:272px"><span class="sn">5</span><span class="st">Describe your story</span></div><div class="srow" id="sr5" style="top:334px"><span class="sn">6</span><span class="st">Hit generate</span></div></div>
-<div id="refsLab" class="abs lab" style="left:54px;top:1408px">YOUR 3 IMAGES</div>
+<div id="steps" class="abs" style="left:54px;top:975px;width:972px;height:384px;background:#fff;border:2.5px solid #eadfd6;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.06)"><div class="srow" id="sr0" style="top:22px"><span class="sn">1</span><span class="st">Go to domoai.app</span></div><div class="srow" id="sr1" style="top:78px"><span class="sn">2</span><span class="st">Open InkoAI Agent</span></div><div class="srow" id="sr2" style="top:134px"><span class="sn">3</span><span class="st">Pick the Anime Video skill</span></div><div class="srow" id="sr3" style="top:190px"><span class="sn">4</span><span class="st">Add your 3 images</span></div><div class="srow" id="sr4" style="top:246px"><span class="sn">5</span><span class="st">Describe your story</span></div><div class="srow" id="sr5" style="top:302px"><span class="sn">6</span><span class="st">Hit generate</span></div></div>
+<div id="refsLab" class="abs lab" style="left:54px;top:1370px">YOUR 3 IMAGES</div>
 <div id="r0" class="thumb"><img src="assets/style_4.5.png"></div>
 <div id="r1" class="thumb" style="background:#fff"><img src="assets/puppy-sheet.png"></div>
 <div id="r2" class="thumb" style="background:#fff"><img src="assets/boy-sheet.png"></div>
@@ -155,8 +157,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#fafafa}
 <!-- cursor -->
 <div id="cursor" class="abs"><svg width="44" height="54" viewBox="0 0 22 27"><path d="M2 2 L2 22 L7.5 17 L11 25 L14.5 23.5 L11 16 L18.5 16 Z" fill="#151515" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><div class="tag">Domo</div></div>
 
+</div><!-- /safe -->
 <!-- hook -->
-<div id="hook" class="abs"><img id="imgReact" style="position:absolute;left:0;top:0;width:1080px;height:1920px"><img id="imgVhook" style="position:absolute;left:0;top:1035px;width:1080px;height:606px"><div id="htNote">how to<br>do this</div><svg id="htArrow" width="240" height="380" viewBox="0 0 240 380"><path id="htPath" d="M90 20 C 190 90, 200 230, 120 350" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><path id="htHead" d="M95 312 L118 356 L160 330" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="hook" class="abs"><img id="imgReact" style="position:absolute;left:0;top:0;width:1080px;height:1920px"><img id="imgVhook" style="position:absolute;left:60px;top:960px;width:960px;height:539px"><div id="htNote">how to<br>do this</div><svg id="htArrow" width="240" height="380" viewBox="0 0 240 380"><path id="htPath" d="M90 20 C 190 90, 200 230, 120 350" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><path id="htHead" d="M95 312 L118 356 L160 330" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
 </div>
 <script src="timeline.js"></script>
