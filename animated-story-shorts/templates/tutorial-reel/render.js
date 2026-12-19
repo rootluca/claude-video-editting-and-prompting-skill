@@ -18,10 +18,11 @@ const path = require('path');
   } else {
     const out = process.argv[3];
     const total = await page.evaluate(() => window.TOTAL);
-    const n = Math.round(total * 30);
+    const n = Math.round((process.env.END ? parseFloat(process.env.END) : total) * 30);
+    const f0 = Math.round((parseFloat(process.env.START || '0')) * 30);
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-',
       '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
-    for (let i = 0; i < n; i++) {
+    for (let i = f0; i < n; i++) {
       await page.evaluate(t => window.render(t), i / 30);
       const buf = await page.screenshot({ type: 'jpeg', quality: 93 });
       if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));

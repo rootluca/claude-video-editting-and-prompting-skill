@@ -19,6 +19,8 @@ Exact prompts that worked are in `references/prompts.md`.
 - **When unsure what they mean, ask instead of assuming.** Guessing burns their credits and upsets them.
 - **Test cheap before expensive:** one 15-credit still (style frame) before a 470-credit video.
 - **Be honest in reviews:** check results frame by frame at full resolution, list what works and what is off.
+- **Get edits right in one go.** Before showing any edit, apply every rule in Section 11 and run its
+  self-review checklist yourself (frames every 0.5s + loudness per section). Fix what it finds first.
 - Original characters only. No real people's faces without consent, no existing copyrighted characters.
 - **Ask often whether to save things to this skill.** When the user seems to like something (a look, a layout,
   a prompt, a habit), ask if it should go in the skill. Only add or push it to GitHub when they say yes.
@@ -137,45 +139,102 @@ light direction. In the still, ask for light that clearly comes from lamps visib
 - Prompts: `references/prompts.md` ("Reaction hook").
 
 ## 11. Tutorial reels in the SPECIAL format (first one: "how to make animations like this", 2026-12-19)
-Built as code (HTML/CSS/JS rendered frame by frame), not in an editor. Template: `templates/tutorial-reel/`.
-- Structure: reaction hook (Section 9) with the viral clip pasted over the middle and "HOW TO / DO THIS"
-  (Bangers, white, black stroke) for about 9.6s, then the voiceover starts on the white tutorial layout:
-  result card, the 3 steps, the tool recording, "Hit generate", the result, "Comment KEYWORD".
-- Look (copied from the SPECIAL reference, the user wanted it "very similar"): white background with a faint
-  54px grid, orange #F07A2B, peach #FDDCC6 keyword boxes with orange bars at the ends, ink #151515. Header:
-  @domo.tutorials left, small dark DomoAI logo centre (`assets/domoai-logo-dark-header.png`), "AI animation" right.
-  Orange-bordered cards with a small corner square and pill tags, step tabs, and a design-app cursor with an
-  orange name tag. The cursor name is **"Domo"**.
-- Headlines: 2-6 word chunks that follow the voiceover word by word; the peach box grows with its words
-  (never show an empty peach box first).
-- No "Day N" line. No captions (the user adds them). Credit the viral creator in the post caption, not on screen,
-  and keep their watermark in the clip.
-- Logos: no logo in the intro/hook ("avoid using the domoai logo in intro"). In the header keep it small
-  (about 40px tall); the user said "smaller" to 60px. The DomoAI logo's lettering is white, so use the dark
-  version on white.
-- Never show the reference images inside the screen recording. Paint them out of the recording (ffmpeg drawbox)
-  and pop them in as separate cards above or below it, then fly them into the upload box.
-- Style reference = screenshots of the viral video (cropped, no watermark).
-- Fill the frame: the lower half must not sit empty (add a card, e.g. the story prompt typing).
-- Only say what the tool really does. The user cut "It turns it into timed shots, camera moves and sounds"
-  because it was not checked. Script line they asked for: "First, open domoai dot app, then head to InkoAI Agent".
-- InkoAI Agent lives inside DomoAI (domoai.app -> InkoAI Agent -> Skills -> "Anime Video" -> add style frame and
-  character sheets -> describe the story). Spell it "Inko A.I. Agent" and "domoai dot app" for ElevenLabs.
-- Recordings can come from two accounts: crop out the sidebar with the name and credits.
+Built as code (HTML/CSS/JS rendered frame by frame), not in an editor. Template: `templates/tutorial-reel/`
+(the final approved v14). It took 14 versions; every rule below is a fix the user asked for. Apply all of them in
+the FIRST cut, then run the self-review checklist at the end before showing anything.
 
-### Build notes (what worked)
+### Structure (final, approved)
+1. Hook, about 7s: the reaction clip (Section 9) with the viral clip over the middle. Start the reaction just
+   before his first line ("Wait... what?"), not on the calm opening (9.6s was cut to 7.3s).
+2. White tutorial layout from the first voiceover word: result card + story prompt card typing, then
+   "You need three things", step 1 (style frame), step 2 (character sheets), step 3 (the tool, recorded),
+   "Hit generate", the result, "Comment KEYWORD" with the comment box and 3 thumbnails.
+
+### Look
+- Copied from the SPECIAL reference ("keep the colours, logo and formatting very similar"): white background,
+  faint 54px grid, orange #F07A2B, peach #FDDCC6 keyword boxes with orange bars, ink #151515. Orange-bordered
+  cards with a corner square and pill tags, step tabs, a design-app cursor with an orange name tag **"Domo"**.
+- Header: @domo.tutorials left, small dark DomoAI logo centre (about 40px tall,
+  `assets/domoai-logo-dark-header.png`; the user said "smaller" at 60px), "AI animation" right.
+- **No logo in the hook** ("avoid using the domoai logo in intro"). No "Day N" line. No captions (the user adds
+  them). Credit the viral creator in the post caption, not on screen; keep their watermark.
+
+### Hook title
+- NOT plain text slapped in a corner ("make it look creative not something just slapped randomly"), and NOT a big
+  stacked title either ("the intro is too much").
+- Approved: handwritten "how to / do this" in Permanent Marker (76px, white, soft shadow, rotated -8deg), on the
+  right beside his face, with a hand-drawn arrow curving down into the clip. It writes on line by line
+  (0.1-0.8s), then the arrow draws (0.8-1.2s). In `index.html` it is `#htNote` + `#htArrow`.
+
+### Script and voiceover
+- Only say what the tool really does. The user cut "It turns it into timed shots, camera moves and sounds"
+  because it was not verified. Ask before keeping any claim you cannot check.
+- Say where to go first: "First, open domoai dot app, then head to Inko A.I. Agent". Spell it like that for
+  ElevenLabs. InkoAI Agent lives inside DomoAI: domoai.app -> InkoAI Agent -> Skills -> "Anime Video" -> add the
+  style frame and character sheets -> describe the story -> send.
+- Words and pictures must match: "three images" = exactly 3 image cards (1 style frame + 2 sheets);
+  "one style frame / one still" = one style frame card (plus a close-up crop of it), not several screenshots.
+- Pace: do not rush the UI. Where the screen changes (a click, a page load, a menu), add a pause in the voiceover
+  (0.6-0.8s) so the click lands before the next words. After the payoff line ("here you go") add about 1s so
+  the result plays before the CTA. Pauses are free: insert silence at a gap found with silencedetect.
+
+### Screen recording
+- Never show the reference images inside the recording: paint them out (ffmpeg drawbox) and pop them in as
+  separate big cards (about 300x169 each, labelled "YOUR 3 IMAGES"), then fly them into the upload box.
+- Crop so the URL bar is visible (it was cut off at first). Crop out any sidebar with an account name or credits
+  (recordings can come from two accounts).
+- **Zoom and highlight every step the voice names** ("when it says domoai dot app zoom towards the url bar and
+  highlight the link, when im clicking inko highlight it, etc"): URL bar, InkoAI Agent card, Skills button,
+  Anime Video row, Anime Video chip, send button. Orange 5px rounded box with a glow, a small pulse, coordinates
+  in recording-frame pixels, zoom by scaling the image from a corner origin so no edge shows.
+- Line highlights up with the real frames: find the click/submit frame by frame difference, not by guessing.
+  The highlight ends when the UI changes.
+- Use the tool's real button for "Hit generate" (the send button in the recording), not a made-up Generate card.
+- No glitch frames: hold the last good frame before the UI clears (the empty grey box after send looked broken).
+
+### Fill the frame, no dead beats
+- The bottom half must never sit empty. During the recording, show a step checklist card under it
+  (Go to domoai.app / Open InkoAI Agent / Pick the Anime Video skill / Add your 3 images / Describe your story /
+  Hit generate): the current step peach, done steps ticked, each switching on its spoken word.
+- Pop each step's card on its first word ("One,", "Two,"), not a second later.
+- Cursor never wanders. It parks still in a corner and moves only to do something (click a tab, drag the
+  images, click send). A 9s slow drift across the screen was called out.
+
+### Audio
+- Hook and voiceover section at the same loudness (within about 1 dB; measure each part with ebur128).
+  The user did NOT want his reaction voice raised over the viral audio.
+- Music: not ambient/calm ("will make someone sleepy"), not musical with chords or melody ("too musical"),
+  not a four-on-the-floor club beat ("sounds wrong"). Approved: a simple light pop drum beat, 122 BPM, kick +
+  clap + soft shaker, no notes (`templates/tutorial-reel/beat.py`). Volume 0.1 before the final loudnorm, ducked
+  under the voice with sidechaincompress (threshold 0.02, ratio 5, attack 15, release 280). When unsure,
+  send 2-3 short beat samples under the voiceover and let the user pick.
+- Soft clicks at cursor clicks; the result's own audio at about 0.22; final loudnorm I=-14.
+
+### Workflow that saved time
+- Show 2-3 options as stills before any full render (title designs, logo size). Re-render only the part that
+  changed (`START=27 END=41 node render.js video part.mp4`, then splice by frame number), and remux audio-only
+  changes without re-rendering video.
+- Changing the voiceover: record only the new sentence, splice at silences, then remap time in `timeline.js`
+  (`V(t)` old voiceover time -> global time, `W` adds the pauses). Everything keyed to word times moves by itself;
+  re-check highlights and anything squeezed by a cut.
+
+### Self-review before showing the user (the user asked "analyze what feels wrong" - do this first)
+Make a sheet of one frame every 0.5s and measure loudness per section, then check:
+- any frame where the bottom half is empty, or a beat with nothing new on screen for over 1s
+- any said number or claim that does not match what is shown
+- any rushed UI step (words arrive before the click lands), and whether the payoff gets at least ~1.5s alone
+- every named UI element zoomed + highlighted at the right frame; no grey/blank/glitch frames
+- cursor idle drift; text overlapping faces, cards or the header
+- hook vs voiceover loudness; music present, simple, ducked, not too loud
+- logo only in the header, small; nothing on screen the user said to avoid
+
+### Build notes
 - Pre-extract every clip as JPG frames at 30fps; each frame sets `img.src` and waits for `img.decode()`.
-  Render with Playwright from Node (`require('playwright')`), pipe JPEG screenshots into ffmpeg (image2pipe, crf 17).
-  About 9 minutes for 48s on the cloud box. Check with stills first (`node render.js stills 11.2 35.4 ...`).
-- Fonts from jsdelivr @fontsource: Bangers, Plus Jakarta Sans 800/700, Poppins 500/600.
+  Render with Playwright from Node (`require('playwright')`), pipe JPEG screenshots into ffmpeg (crf 17).
+  About 9 minutes for 48s on the cloud box.
+- Fonts from jsdelivr @fontsource: Plus Jakarta Sans 800/700, Poppins 500/600, Permanent Marker (hook), Anton.
 - Voiceover: transcribe with faster-whisper (word timestamps) and drive every beat from word times.
-- Changing the voiceover without redoing everything: the user records only the new sentence; cut the old
-  words at silences (silencedetect), splice the new take in (loudnorm to the same level), and put a time-map
-  function in `timeline.js` (`V(t)` = old voiceover time -> new global time). Every beat keyed to old word times
-  then moves by itself; check for cards that would get squeezed into the cut and drop them.
-- Audio: reaction voice at full level, viral clip audio at about 0.38 under it, voiceover from the end of the hook,
-  short soft clicks at cursor clicks, the result's own audio at about 0.22, final loudnorm I=-14.
-- libx264 needs even sizes (720x404, not 720x405).
+- libx264 needs even sizes (720x404, not 720x405). scipy may need `pip install scipy` for beat.py.
 
 ## 10. Assets in this skill
 - `assets/domoai-seedance-logo.png`: the user's "DomoAI / SEEDANCE 2.5" logo (transparent PNG).
@@ -183,5 +242,6 @@ Built as code (HTML/CSS/JS rendered frame by frame), not in an editor. Template:
 - `assets/header-domoai-claude.png`: the ready-made header (DomoAI logo + "+" + Claude logo + "Claude"),
   720 wide; crop to its bounding box and scale to 90px tall for the split layout.
 - `assets/domoai-logo-dark-header.png`: DomoAI robot + "DomoAI" with dark lettering, for white backgrounds.
-- `templates/tutorial-reel/`: `index.html` (layout), `timeline.js` (all timing, keyed to voiceover word times),
-  `render.js` (stills or full video). Clip frames and assets are not included; rebuild them per reel.
+- `templates/tutorial-reel/`: the approved v14 code. `index.html` (layout), `timeline.js` (all timing, keyed to
+  voiceover word times), `render.js` (stills, full video, or a START/END part), `beat.py` (the approved simple
+  drum beat). Clip frames and assets are not included; rebuild them per reel.

@@ -1,10 +1,15 @@
-const H = 9.6;            // hook length; voiceover starts here
+const H = 7.3;            // hook length; voiceover starts here (hook trimmed: starts 2.3s into the reaction)
+const HOFF = 2.3;
 // voiceover v3: "First, open domoai dot app, then head to InkoAI Agent" replaced old 22.25-24.0 (now 22.25-26.30)
 const M = t => t <= 22.25 ? t : (t >= 24.0 ? t + 2.30 : 22.25 + (t - 22.25) * (4.05 / 1.75));
 // voiceover v4: cut "It turns it into timed shots, camera moves and sounds" (old 29.40-32.90)
 const M1 = M;
 const M2 = t => t <= 29.40 ? M1(t) : (t >= 32.90 ? M1(t) - 3.50 : M1(29.40));
-const V = t => M2(t) + H;  // old voiceover time -> global time
+// voiceover v5: pauses added after "InkoAI Agent" (+0.8 at 26.20) and after "skill" (+0.6 at 27.67)
+const W = n => n + (n >= 26.20 ? 0.8 : 0) + (n >= 27.67 ? 0.6 : 0) + (n >= 33.60 ? 1.0 : 0);  // +1.0 after "here you go"
+const MF = t => W(M2(t));
+const NV = n => n + H;      // final voiceover time -> global time
+const V = t => MF(t) + H;  // old voiceover time -> global time
 const FPS = 30;
 const $ = id => document.getElementById(id);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -62,7 +67,8 @@ const C = [
  [25.46,[['add',25.46],['your',25.68],['style',25.82,1],['frame',26.1,1]], 'top'],
  [26.40,[['and',26.4],['character',26.58,1],['sheets,',26.86,1]], 'top'],
  [27.60,[['and',27.6],['just',27.96],['describe',28.16,1],['your',28.48],['story.',28.62]], 'top'],
- [33.00,[['Hit',33.0],['generate,',33.16,1]], 'mid'],
+ [33.00,[['Hit',33.0],['generate,',33.16,1]], 'top'],
+ [33.50,[['Hit',33.0],['generate,',33.16,1]], 'mid'],
  [33.96,[['and',33.96],['here',34.06],['you',34.18],['go.',34.34]], 'mid'],
 ];
 const CHUNK_END = 35.0;
@@ -71,17 +77,17 @@ const built = C.map(([t0, words, where]) => {
   words.forEach(([w, wt, h], i) => {
     if (h && !inBox) { html += '<span class="box">'; inBox = true; }
     if (!h && inBox) { html += '</span>'; inBox = false; }
-    html += `<span class="w" data-t="${M2(wt)}">${w}</span>`;
+    html += `<span class="w" data-t="${MF(wt)}">${w}</span>`;
   });
   if (inBox) html += '</span>';
-  return { t0: M2(t0), where, html };
+  return { t0: MF(t0), where, html };
 });
 let curChunk = -1;
 function headline(t) {
   const vt = t - H;
   let k = -1;
   for (let i = 0; i < built.length; i++) if (vt >= built[i].t0 - 0.02) k = i;
-  if (vt >= M2(CHUNK_END) || t < H) k = -1;
+  if (vt >= MF(CHUNK_END) || t < H) k = -1;
   const mid = $('hlMid'), top = $('hlTop');
   if (k !== curChunk) {
     mid.innerHTML = ''; top.innerHTML = '';
@@ -111,9 +117,9 @@ function headline(t) {
 const K = [ // [time, x, y, click]
  [0, 820, 1480], [V(5.7), 860, 1420], [V(6.25), 204, 300], [V(6.48), 204, 300, 1], [V(7.6), 930, 1460],
  [V(13.4), 940, 1470], [V(13.7), 540, 300], [V(13.84), 540, 300, 1], [V(15.0), 960, 1530],
- [V(20.05), 940, 1500], [V(20.3), 876, 300], [V(20.44), 876, 300, 1], [V(21.6), 1000, 1460],
- [V(26.95), 560, 1010], [V(27.15), 560, 1010], [V(27.6), 300, 670], [V(28.4), 980, 1470],
- [V(32.7), 960, 1460], [V(33.15), 560, 1180], [V(33.3), 560, 1180, 1], [V(34.2), 930, 1500],
+ [V(20.05), 940, 1500], [V(20.3), 876, 300], [V(20.44), 876, 300, 1], [V(21.6), 1000, 1700],
+ [V(26.95) - 0.5, 1000, 1700], [V(26.95), 540, 1530], [V(27.15), 540, 1530], [V(27.6), 300, 670], [V(28.4), 1000, 1700],
+ [V(32.7) - 0.45, 1000, 1700], [V(33.05), 752, 736], [V(33.2), 752, 736, 1], [V(34.2), 930, 1500],
  [V(35.9), 920, 1480], [V(36.35), 905, 1268], [V(36.55), 905, 1268, 1], [99, 905, 1268],
 ];
 function cursor(t) {
@@ -150,10 +156,10 @@ const SHOTS = [[0.9,'0:00'],[2.6,'0:02'],[5.5,'0:03'],[8.6,'0:08'],[11.0,'0:09']
 })();
 
 // refs row geometry
-const RROW = i => ({ x: 54 + i * 198.5, y: 1000, w: 180, h: 101 });
+const RROW = i => ({ x: 54 + i * 336, y: 1445, w: 300, h: 169 });
 const RBOX = i => ({ x: 182 + i * 34, y: 640, w: 30, h: 30 });         // inside the upload box strip
 const RCHAT = i => ({ x: 680 + i * 28, y: 392, w: 26, h: 26 });        // chat page, top right
-const REF_T = [25.82, 25.95, 26.1, 26.58, 26.75];
+const REF_T = [25.82, 26.58, 26.86];
 
 function render(t) {
   pending.length = 0;
@@ -161,10 +167,16 @@ function render(t) {
   const hook = $('hook');
   if (t < H) {
     hook.style.display = 'block';
-    play($('imgReact'), 'react', t, 0);
-    play($('imgVhook'), 'vhook', t, 0);
-    const ht = $('hookTitle');
-    const x = clamp(t / 0.25, 0, 1); ht.style.opacity = x; ht.style.transform = `scale(${lerp(1.25, 1, eo(x))})`; ht.style.transformOrigin = '100% 50%';
+    play($('imgReact'), 'react', t, 0, HOFF);
+    play($('imgVhook'), 'vhook', t, 0, HOFF);
+    // title C: "HOW TO" drops in, "DO THIS?" slams, then "this one" + arrow draw down to the clip
+    // handwritten "how to / do this" writes on, then the arrow draws down to the clip
+    const hn = $('htNote');
+    const l1 = clamp((t - 0.1) / 0.35, 0, 1), l2 = clamp((t - 0.45) / 0.35, 0, 1);
+    hn.style.clipPath = l2 > 0 ? `polygon(-5% -10%, 110% -10%, 110% 48%, ${-5 + 115 * l2}% 48%, ${-5 + 115 * l2}% 115%, -5% 115%, -5% 48%)`
+                               : `polygon(-5% -10%, ${-5 + 115 * l1}% -10%, ${-5 + 115 * l1}% 48%, -5% 48%)`;
+    const pa = $('htPath'), L = 420; pa.style.strokeDasharray = L; pa.style.strokeDashoffset = L * (1 - eo(clamp((t - 0.8) / 0.4, 0, 1)));
+    $('htHead').style.opacity = t > 1.18 ? 1 : 0;
   } else hook.style.display = 'none';
 
   show($('header'), vis(t, H, 99, 0.3));
@@ -198,42 +210,61 @@ function render(t) {
   ['tab1', 'tab2', 'tab3'].forEach((id, i) => $(id).classList.toggle('on', act === i + 1));
 
   // ---- step 1 ----
-  pop($('stA'), t, V(7.3), V(13.7));
-  pop($('stB'), t, V(7.56), V(13.7));
-  pop($('stC'), t, V(7.8), V(13.7));
-  [['co1', 11.68], ['co2', 12.48], ['co3', 13.16]].forEach(([id, a]) => {
-    const el = $(id); const o = vis(t, V(a), V(13.7), 0.2, 0.2); el.style.opacity = o;
-    const ln = el.querySelector('.line'); const x = eo((t - V(a)) / 0.3);
-    ln.style.width = (parseFloat(ln.dataset.w || (ln.dataset.w = parseFloat(ln.style.width))) * x) + 'px';
-  });
+  pop($('stA'), t, V(6.6), V(13.7));
+  pop($('stB'), t, V(9.84), V(13.7));
+  [['co1', 11.68], ['co2', 12.48], ['co3', 13.16]].forEach(([id, a]) => pop($(id), t, V(a), V(13.7), 0.2, 0.7));
 
   // ---- step 2 ----
-  pop($('shP'), t, V(14.66), V(20.3));
-  pop($('shB'), t, V(15.7), V(20.3));
+  pop($('shP'), t, V(13.95), V(20.3));
+  pop($('shB'), t, V(14.66), V(20.3));
   pop($('badge'), t, V(18.34), V(20.3));
 
   // ---- step 3: recording ----
-  const oRec = pop($('rec'), t, V(20.44), V(33.0), 0.25, 0.92);
+  const oRec = pop($('rec'), t, V(20.44), V(33.55), 0.25, 0.92);
   const img = $('imgRec');
-  const g1 = V(20.44), g2 = V(23.568), g3 = g2 + (89 / 30) / 1.5, g4 = V(27.6), g5 = V(28.95), g6 = g5 + 41 / 30;
+  const g1 = V(20.44), g2 = V(23.568), g3 = NV(29.14), g4 = V(27.6), g5 = V(28.95), g6 = g5 + 28 / 30;
   if (oRec > 0) {
     if (t < g2) play(img, 'c1_home_to_agent', t, g1, 0, (127 / 30) / (g2 - g1));
-    else if (t < g3) play(img, 'c1b_skill', t, g2, 1.0, 1.5);
+    else if (t < g3) play(img, 'c1b_skill', t, g2, 0, (119 / 30) / (g3 - g2));
     else if (t < g4) setFrame(img, 'c3p', 0, N.c3p);
     else if (t < g5) play(img, 'c3p', t, g4, 0, (170 / 30) / (g5 - g4));
-    else if (t < g6) play(img, 'c4p', t, g5, 2.6, 1);
-    else play(img, 'c5p', t, g6, 1.9, 1);
+    else if (t < g6) setFrame(img, 'c4p', Math.min(113, Math.floor((3.03 + (t - g5)) * 30)), N.c4p);
+    else setFrame(img, 'c4p', 113, N.c4p);
   }
+  // zoom + highlight inside the recording (frame coords 972x547)
+  // CAM: [time, scale, originX, originY]; HL: [from, to, x0, y0, x1, y1]
+  const CAM = [[g1, 1, 0, 0], [V(22.40), 1, 0, 0], [V(22.48), 2.6, 0, 0], [V(23.05), 2.6, 0, 0], [V(23.23), 1.6, 0, 547], [g2 - 0.01, 1.6, 0, 547],
+               [g2, 1.4, 0, 547], [g3 - 0.3, 1.4, 0, 547], [g3, 1, 0, 0], [g5 + 0.1, 1, 972, 547], [g5 + 0.5, 1.8, 972, 547], [99, 1.8, 972, 547]];
+  const HL = [[V(22.44), V(23.08), 30, 30, 170, 56], [V(23.25), g2, 25, 390, 484, 469],
+              [NV(26.15), NV(26.75), 178, 211, 266, 241], [NV(27.3), NV(28.12), 118, 494, 900, 552], [NV(28.22), g3 - 0.05, 174, 211, 306, 241],
+              [g5 + 0.45, V(33.2), 794, 422, 838, 466]];
+  let ci = 0; while (ci < CAM.length - 2 && t >= CAM[ci + 1][0]) ci++;
+  const c0 = CAM[ci], c1 = CAM[ci + 1]; const cx = c1[0] > c0[0] ? eo(clamp((t - c0[0]) / (c1[0] - c0[0]), 0, 1)) : 1;
+  const cs = lerp(c0[1], c1[1], cx), cox = lerp(c0[2], c1[2], cx), coy = lerp(c0[3], c1[3], cx);
+  img.style.transformOrigin = `${cox}px ${coy}px`; img.style.transform = `scale(${cs})`;
+  const hb = $('recHL'); let ho = 0;
+  for (const [a0, a1, x0, y0, x1, y1] of HL) if (t >= a0 - 0.1 && t < a1 + 0.15) {
+    ho = Math.min(clamp((t - a0) / 0.12, 0, 1), clamp((a1 + 0.15 - t) / 0.15, 0, 1));
+    const pulse = 1 + 0.04 * Math.sin((t - a0) * 9) * Math.exp(-(t - a0) * 2);
+    const X0 = cox + (x0 - cox) * cs, Y0 = coy + (y0 - coy) * cs, X1 = cox + (x1 - cox) * cs, Y1 = coy + (y1 - coy) * cs;
+    const w = (X1 - X0) * pulse, h = (Y1 - Y0) * pulse;
+    Object.assign(hb.style, { left: ((X0 + X1) / 2 - w / 2 - 8) + 'px', top: ((Y0 + Y1) / 2 - h / 2 - 8) + 'px', width: (w + 6) + 'px', height: (h + 6) + 'px' });
+  }
+  hb.style.opacity = ho;
   // refs: pop in row, fly into the upload box, then to the chat thumbnails
   show($('refsLab'), vis(t, V(25.7), V(27.2), 0.2, 0.2));
-  for (let i = 0; i < 5; i++) {
+  // checklist of the steps
+  pop($('steps'), t, V(20.44) + 0.15, V(33.55), 0.25, 0.94);
+  const ST = [22.457, 23.373, 24.38, 25.82, 28.16, 33.16];
+  for (let i = 0; i < 6; i++) { const r = $('sr' + i); const on = t >= V(ST[i]) && (i === 5 || t < V(ST[i + 1])); r.className = 'srow' + (on ? ' on' : (t >= V(ST[i]) ? ' done' : '')); r.querySelector('.sn').textContent = (t >= V(ST[i]) && !on) ? '✓' : String(i + 1); }
+  for (let i = 0; i < 3; i++) {
     const el = $('r' + i); const a = V(REF_T[i]);
     let g = RROW(i);
     if (t >= V(27.15)) { const x = eo((t - V(27.15)) / 0.45); const b = RBOX(i); g = { x: lerp(g.x, b.x, x), y: lerp(g.y, b.y, x), w: lerp(g.w, b.w, x), h: lerp(g.h, b.h, x) }; }
     if (t >= g6) { const x = eo((t - g6) / 0.3); const b = RBOX(i), c = RCHAT(i); g = { x: lerp(b.x, c.x, x), y: lerp(b.y, c.y, x), w: lerp(b.w, c.w, x), h: lerp(b.h, c.h, x) }; }
     Object.assign(el.style, { left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: g.h + 'px', borderWidth: (g.w > 60 ? 2.5 : 1.5) + 'px' });
     const s = t < a ? 0.8 : lerp(0.8, 1, eback((t - a) / 0.35));
-    el.style.opacity = vis(t, a, V(33.0), 0.15, 0.25);
+    el.style.opacity = vis(t, a, g5 + 0.1, 0.15, 0.2);
     el.style.transform = t < V(27.15) ? `scale(${s})` : 'none';
   }
   // timeline card
@@ -251,11 +282,11 @@ function render(t) {
   }
 
   // ---- generate + result ----
-  const oGen = vis(t, V(33.0), V(34.0), 0.2, 0.25);
+  const oGen = 0; // the real send button in the recording replaces the Generate card
   const gen = $('gen'); gen.style.opacity = oGen;
   const press = (t > V(33.3) && t < V(33.48)) ? 0.93 : 1;
   gen.style.transform = `scale(${press * (t < V(33.0) ? .9 : lerp(.9, 1, eback((t - V(33.0)) / .35)))})`;
-  const oRes = pop($('cardRes'), t, V(33.3), 99, 0.2, 0.92);
+  const oRes = pop($('cardRes'), t, V(33.5), 99, 0.2, 0.92);
   if (oRes > 0) play($('imgRes'), 'nl', t, V(33.96), 8.0);
   const gr = $('genr'); gr.style.opacity = t < V(33.96) ? 1 : clamp(1 - (t - V(33.96)) / 0.15, 0, 1);
   gr.style.backgroundPosition = `${100 - ((t * 120) % 300)}% 0`;

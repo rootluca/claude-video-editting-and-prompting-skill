@@ -1,6 +1,8 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
+@font-face{font-family:Anton;src:url(assets/fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Marker;src:url(assets/fonts/permanent-marker-latin-400-normal.woff2)}
 @font-face{font-family:Bangers;src:url(assets/fonts/bangers-latin-400-normal.woff2)}
 @font-face{font-family:Jak;font-weight:800;src:url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2)}
 @font-face{font-family:Jak;font-weight:700;src:url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2)}
@@ -48,6 +50,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#fafafa}
 .dot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--or);margin:-7px 0 0 -7px}
 /* inner white cards */
 .wcard{position:absolute;background:#fff;border:2.5px solid var(--ink);border-radius:28px}
+.srow{position:absolute;left:30px;right:30px;height:56px;display:flex;align-items:center;gap:20px;border-radius:16px;padding:0 14px;font-family:Pop;font-weight:600;font-size:33px;color:#b9b2ac}
+.srow .sn{width:40px;height:40px;border-radius:12px;background:#eee8e3;color:#9a928b;display:flex;align-items:center;justify-content:center;font-size:24px}
+.srow.on{background:var(--peach);color:#151515}.srow.on .sn{background:var(--or);color:#fff}
+.srow.done{color:#151515}.srow.done .sn{background:#151515;color:#fff}
 .lab{font-family:Pop;font-weight:600;font-size:22px;color:var(--or);letter-spacing:2px}
 .thumb{position:absolute;overflow:hidden;border:2.5px solid var(--or);background:#000}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -58,8 +64,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#fafafa}
 #cursor .tag{position:absolute;left:26px;top:40px;background:var(--or);color:#fff;font-family:Pop;font-weight:600;font-size:22px;padding:3px 12px;border-radius:7px}
 /* hook */
 #hook{left:0;top:0;width:1080px;height:1920px;background:#000;z-index:40}
-#hookTitle{position:absolute;right:56px;top:775px;font-family:Bangers;font-size:136px;line-height:.95;color:#fff;text-align:right;
- -webkit-text-stroke:12px #000;paint-order:stroke fill;letter-spacing:3px}
+#hookTitle{position:absolute;left:0;right:0;top:110px;text-align:center;transform:rotate(-3deg);font-family:Anton;line-height:.9;text-shadow:0 8px 28px rgba(0,0,0,.6)}
+#htA{font-size:128px;color:#fff;letter-spacing:6px;display:inline-block}
+#htB{font-size:196px;color:#F07A2B;display:inline-block}
+#htNote{position:absolute;left:770px;top:500px;font-family:Marker;color:#fff;font-size:76px;line-height:1.05;transform:rotate(-8deg);text-shadow:0 4px 16px rgba(0,0,0,.75)}
+#htArrow{position:absolute;left:815px;top:690px}
 /* cta */
 #cta1{left:0;width:1080px;text-align:center;font-family:Jak;font-weight:800;font-size:118px;color:var(--ink);letter-spacing:-3px}
 #cta2{left:0;width:1080px;text-align:center}
@@ -98,12 +107,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#fafafa}
 </div>
 
 <!-- step 1 -->
-<div id="stA" class="abs card" style="left:54px;top:370px;width:640px;height:360px"><img class="media" src="assets/style_4.5.png"><div class="sq"></div><div class="pill">style reference</div></div>
-<div id="stB" class="abs card" style="left:474px;top:775px;width:552px;height:310px"><img class="media" src="assets/style_1.2.png"><div class="sq"></div></div>
-<div id="stC" class="abs card" style="left:54px;top:1135px;width:552px;height:310px"><img class="media" src="assets/style_21.5.png"><div class="sq"></div></div>
-<div id="co1"><div class="line" style="left:560px;top:520px;width:200px;transform:rotate(-14deg)"></div><div class="dot" style="left:560px;top:521px"></div><div class="call" style="left:730px;top:448px">pencil lines</div></div>
-<div id="co2"><div class="line" style="left:330px;top:925px;width:250px"></div><div class="dot" style="left:580px;top:926px"></div><div class="call" style="left:70px;top:900px">paper texture</div></div>
-<div id="co3"><div class="line" style="left:470px;top:1290px;width:200px"></div><div class="dot" style="left:470px;top:1291px"></div><div class="call" style="left:640px;top:1264px">warm vs cold light</div></div>
+<div id="stA" class="abs card" style="left:54px;top:370px;width:972px;height:547px"><img class="media" src="assets/style_4.5.png"><div class="sq"></div><div class="pill">style frame</div></div>
+<div id="stB" class="abs card" style="left:54px;top:960px;width:972px;height:380px;background:url(assets/style_4.5.png) -400px -200px/1424px auto no-repeat"><div class="sq"></div><div class="pill">close-up</div></div>
+
+<div id="co1" class="call" style="left:54px;top:1372px">pencil lines</div>
+<div id="co2" class="call" style="left:318px;top:1372px">paper texture</div>
+<div id="co3" class="call" style="left:612px;top:1372px">warm vs cold light</div>
 
 <!-- step 2 -->
 <div id="shP" class="abs card" style="left:54px;top:370px;width:972px;height:543px;background:#fff"><img class="media" src="assets/puppy-sheet.png" style="object-fit:contain"><div class="sq"></div><div class="pill">PUPPY</div></div>
@@ -111,13 +120,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#fafafa}
 <div id="badge" class="abs" style="left:250px;top:1390px">made in DomoAI · AI Image</div>
 
 <!-- step 3 recording -->
-<div id="rec" class="abs card" style="left:54px;top:370px;width:972px;height:547px"><img class="media" id="imgRec"><div class="sq"></div><div class="pill">InkoAI Agent</div></div>
-<div id="refsLab" class="abs lab" style="left:54px;top:955px">REFERENCES</div>
+<div id="rec" class="abs card" style="left:54px;top:370px;width:972px;height:547px"><div id="recClip" style="position:absolute;inset:0;overflow:hidden"><img class="media" id="imgRec" style="transform-origin:0 0"><div id="recHL" style="position:absolute;border:5px solid #F07A2B;border-radius:14px;box-shadow:0 0 0 4px rgba(240,122,43,.28),0 0 34px rgba(240,122,43,.75);opacity:0"></div></div><div class="sq"></div><div class="pill">InkoAI Agent</div></div>
+<div id="steps" class="abs" style="left:54px;top:975px;width:972px;height:420px;background:#fff;border:2.5px solid #eadfd6;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.06)"><div class="srow" id="sr0" style="top:24px"><span class="sn">1</span><span class="st">Go to domoai.app</span></div><div class="srow" id="sr1" style="top:86px"><span class="sn">2</span><span class="st">Open InkoAI Agent</span></div><div class="srow" id="sr2" style="top:148px"><span class="sn">3</span><span class="st">Pick the Anime Video skill</span></div><div class="srow" id="sr3" style="top:210px"><span class="sn">4</span><span class="st">Add your 3 images</span></div><div class="srow" id="sr4" style="top:272px"><span class="sn">5</span><span class="st">Describe your story</span></div><div class="srow" id="sr5" style="top:334px"><span class="sn">6</span><span class="st">Hit generate</span></div></div>
+<div id="refsLab" class="abs lab" style="left:54px;top:1408px">YOUR 3 IMAGES</div>
 <div id="r0" class="thumb"><img src="assets/style_4.5.png"></div>
-<div id="r1" class="thumb"><img src="assets/style_1.2.png"></div>
-<div id="r2" class="thumb"><img src="assets/style_21.5.png"></div>
-<div id="r3" class="thumb" style="background:#fff"><img src="assets/puppy-sheet.png"></div>
-<div id="r4" class="thumb" style="background:#fff"><img src="assets/boy-sheet.png"></div>
+<div id="r1" class="thumb" style="background:#fff"><img src="assets/puppy-sheet.png"></div>
+<div id="r2" class="thumb" style="background:#fff"><img src="assets/boy-sheet.png"></div>
 
 <div id="tl" class="wcard" style="left:54px;top:960px;width:972px;height:500px">
  <div class="lab abs" style="left:34px;top:26px">SHOTS</div>
@@ -148,7 +156,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#fafafa}
 <div id="cursor" class="abs"><svg width="44" height="54" viewBox="0 0 22 27"><path d="M2 2 L2 22 L7.5 17 L11 25 L14.5 23.5 L11 16 L18.5 16 Z" fill="#151515" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><div class="tag">Domo</div></div>
 
 <!-- hook -->
-<div id="hook" class="abs"><img id="imgReact" style="position:absolute;left:0;top:0;width:1080px;height:1920px"><img id="imgVhook" style="position:absolute;left:0;top:1035px;width:1080px;height:606px"><div id="hookTitle">HOW TO<br>DO THIS</div></div>
+<div id="hook" class="abs"><img id="imgReact" style="position:absolute;left:0;top:0;width:1080px;height:1920px"><img id="imgVhook" style="position:absolute;left:0;top:1035px;width:1080px;height:606px"><div id="htNote">how to<br>do this</div><svg id="htArrow" width="240" height="380" viewBox="0 0 240 380"><path id="htPath" d="M90 20 C 190 90, 200 230, 120 350" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><path id="htHead" d="M95 312 L118 356 L160 330" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
 </div>
 <script src="timeline.js"></script>
