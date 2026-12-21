@@ -95,6 +95,8 @@ Exact prompts that worked are in `references/prompts.md`.
 - First 1-2 seconds must not be calm. Best free fix: flash-forward cold open (the scariest frame, ~1.5s, with a
   sound hit), then cut back to the calm start. Alternatives: open on the character's most striking close-up, or the
   manga-to-anime split screen.
+- A climbing view counter on the reference clip (100K -> 2.4M, lands orange) can help hook retention; see
+  Section 11.
 - Viral formats from the user's refs: manga strip under the anime clip (strip changes every ~4-5s);
   process-vs-result split screens (Blender blockout vs AI result); reaction hook + tutorial ("Day 8 of becoming an
   AI animator", the user's SPECIAL reference: reaction face with the clip over his phone, then a white
@@ -140,7 +142,7 @@ light direction. In the still, ask for light that clearly comes from lamps visib
 
 ## 11. Tutorial reels in the SPECIAL format (first one: "how to make animations like this", 2026-12-19)
 Built as code (HTML/CSS/JS rendered frame by frame), not in an editor. Template: `templates/tutorial-reel/`
-(the final approved v14). It took 14 versions; every rule below is a fix the user asked for. Apply all of them in
+(the final approved cut, v18: v15 + the hook view counter). It took 14 versions; every rule below is a fix the user asked for. Apply all of them in
 the FIRST cut, then run the self-review checklist at the end before showing anything.
 
 ### Structure (final, approved)
@@ -165,6 +167,23 @@ the FIRST cut, then run the self-review checklist at the end before showing anyt
 - Approved: handwritten "how to / do this" in Permanent Marker (76px, white, soft shadow, rotated -8deg), on the
   right beside his face, with a hand-drawn arrow curving down into the clip. It writes on line by line
   (0.1-0.8s), then the arrow draws (0.8-1.2s). In `index.html` it is `#htNote` + `#htArrow`.
+
+### Hook retention: the view counter (v18, approved)
+- A view counter on the viral clip can lift hook retention: an eye icon + number + "views" in a dark glass pill
+  (rgba(10,10,10,.62), thin white border) pinned to the **top-left corner of the reference clip, inside it**
+  (the user moved it there from above the clip). Anton 58px number, Poppins 30px "views", 42px eye icon.
+- It climbs 100K -> 2.4M from 0.35s to about 4.5s on a log scale with ease-in-out (slow start, fast middle),
+  shown as "432K", "1.1M"... At the top the number turns orange #F07A2B and bumps once (+16% over 0.45s),
+  timed just before his big reaction. Keep it clear of the creator's watermark. `#vc` in the template.
+- Use a believable number for the clip (here 2.4M); never claim a real view count you have not checked.
+
+### Fixing retention: be creative, don't chop (learned the hard way)
+- When insights show viewers leaving early, add things that make people stay (counter, on-screen promise,
+  a visual change every 1.5-3s) instead of cutting the hook or splicing the voiceover. A re-cut that started
+  the voiceover in the hook, swapped the clip and cut lines was called "a buggy mess" and reverted.
+- The viral example must play at least 5-6s. Keep the approved voiceover and pacing unless the user asks.
+- Check every new cut at 3-8 frames per second, not 1: blank flashes between sections and white flash frames
+  only showed up there.
 
 ### Script and voiceover
 - Only say what the tool really does. The user cut "It turns it into timed shots, camera moves and sounds"

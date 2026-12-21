@@ -177,6 +177,16 @@ function render(t) {
                                : `polygon(-5% -10%, ${-5 + 115 * l1}% -10%, ${-5 + 115 * l1}% 48%, -5% 48%)`;
     const pa = $('htPath'), L = 420; pa.style.strokeDasharray = L; pa.style.strokeDashoffset = L * (1 - eo(clamp((t - 0.8) / 0.4, 0, 1)));
     $('htHead').style.opacity = t > 1.18 ? 1 : 0;
+    // view counter: climbs 100K -> 2.4M (log scale, eased), then lands with a bump
+    const vc = $('vc'), p = clamp((t - 0.35) / 4.2, 0, 1);
+    const pe = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    const v = 1e5 * Math.pow(24, pe);
+    $('vcN').textContent = v >= 1e6 ? (Math.floor(v / 1e5) / 10).toFixed(1) + 'M' : Math.floor(v / 1e3) + 'K';
+    const land = t - 4.55;
+    $('vcN').style.color = land >= 0 ? '#F07A2B' : '#fff';
+    const bump = land >= 0 && land < 0.45 ? 1 + 0.16 * Math.sin(Math.PI * land / 0.45) : 1;
+    vc.style.opacity = clamp((t - 0.05) / 0.2, 0, 1);
+    vc.style.transform = `scale(${(t < 0.4 ? lerp(0.8, 1, eback((t - 0.05) / 0.35)) : 1) * bump})`;
   } else hook.style.display = 'none';
 
   show($('header'), vis(t, H, 99, 0.3));
