@@ -246,6 +246,28 @@ the FIRST cut, then run the self-review checklist at the end before showing anyt
   (`V(t)` old voiceover time -> global time, `W` adds the pauses). Everything keyed to word times moves by itself;
   re-check highlights and anything squeezed by a cut.
 
+### Reskinning an approved tutorial for a new video (football / Ronaldo swap, 2026-12-21)
+The user asked for "a similar tutorial now for this football thing, no need to recreate voiceover" and chose to keep
+the old voiceover lines, the same InkoAI steps, and to "add the assets using your ui thing". Done in one pass, no
+credits, about 30 minutes of work plus a 9-minute render:
+- Copy the template folder; symlink the unchanged recording frames (react, c1_home_to_agent, c1b_skill, c3p, c4p).
+  Keep the voiceover, `timeline.js` word times, cursor, highlights and checklist exactly as they are.
+- Swap only the media: hook clip (`vhook`, starting 2.3s before the strongest moment, here the goal), the
+  "going viral" clip (`vcont`: the ORIGINAL viral video, so it switches to our version on "you can make one" and the
+  swap shows itself), the result clip (`nl`), the style frame + close-up crop, the two sheet cards, the 3 upload
+  thumbnails, the CTA thumbnails, the story text and the callout words (keep them true to the new style frame).
+- "Three images" must still be 3 cards: with one character, use the turnaround sheet + a face-angles sheet built
+  from its head crops (no new generation).
+- The recording shows the OLD story typed in the prompt box. Cover it with a box in the prompt box's colour
+  (#1f1f1f, inside its edges, not over the border) in a `#recOv` layer that copies the recording's zoom transform,
+  and type the new story there in step with the original: measure bright text pixels per frame in that region and
+  map them to characters (the old story's first line was typed, the rest pasted at frame 166).
+- Rebuild the audio mix from the same stems with the new clips, matching each clip's loudness to the one it replaces
+  (measure with ebur128), then check hook vs voiceover within about 1 dB.
+- Tell the user before posting: if the tutorial shows a different route from the one really used (here InkoAI
+  with 3 images vs Seedance 2.6 with a video reference), the DM prompts must be the real method; credit the
+  original creator in the caption.
+
 ### Self-review before showing the user (the user asked "analyze what feels wrong" - do this first)
 Make a sheet of one frame every 0.5s and measure loudness per section, then check:
 - any frame where the bottom half is empty, or a beat with nothing new on screen for over 1s
