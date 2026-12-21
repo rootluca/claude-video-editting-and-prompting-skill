@@ -252,9 +252,10 @@ the old voiceover lines, the same InkoAI steps, and to "add the assets using you
 credits, about 30 minutes of work plus a 9-minute render:
 - Copy the template folder; symlink the unchanged recording frames (react, c1_home_to_agent, c1b_skill, c3p, c4p).
   Keep the voiceover, `timeline.js` word times, cursor, highlights and checklist exactly as they are.
-- Swap only the media: hook clip (`vhook`, starting 2.3s before the strongest moment, here the goal), the
-  "going viral" clip (`vcont`: the ORIGINAL viral video, so it switches to our version on "you can make one" and the
-  swap shows itself), the result clip (`nl`), the style frame + close-up crop, the two sheet cards, the 3 upload
+- Swap only the media. The hook (`vhook`) and the "going viral" card (`vcont`, continuing where the hook ends) keep
+  the ORIGINAL viral video ("in the intro we will keep the one with messi"); our version first appears on "you can
+  make one", so the swap shows itself. Start the hook clip 2.3s before its strongest moment (here the goal) and on a
+  clean shot: a 0.15s tail of the previous shot read as a blurry flash on the first frame. Then the result clip (`nl`), the style frame + close-up crop, the two sheet cards, the 3 upload
   thumbnails, the CTA thumbnails, the story text and the callout words (keep them true to the new style frame).
 - "Three images" must still be 3 cards: with one character, use the turnaround sheet + a face-angles sheet built
   from its head crops (no new generation).
